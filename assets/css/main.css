@@ -1,0 +1,284 @@
+:root {
+  --rounded: 1.25rem; /* ~ rounded-4 */
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    sans-serif;
+}
+
+/* ---------- Search box ---------- */
+.searchbox {
+  background: var(--bs-body-bg);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+}
+.searchbox .form-control:focus {
+  box-shadow: none;
+}
+
+/* ---------- Banner giữa, 80% container ---------- */
+.banner {
+  max-width: 80%;
+  margin: 0 auto;
+} /* thêm canh giữa */
+.banner img {
+  width: 100%;
+  display: block;
+  border-radius: var(--rounded);
+}
+
+/* ---------- HERO / Carousel ---------- */
+.hero-fullwidth {
+  width: 100vw;
+  margin-left: 50%;
+  transform: translateX(-50%);
+} /* full-bleed */
+.hero-img {
+  height: 420px;
+  object-fit: cover;
+  transition: transform 1s ease;
+}
+.carousel-item.active .hero-img {
+  transform: scale(1.05);
+}
+
+/* overlay giúp chữ rõ hơn */
+.carousel-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  z-index: 1;
+}
+.carousel-caption {
+  z-index: 2;
+}
+.animate-caption {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1s ease;
+}
+.carousel-item.active .animate-caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Nút prev/next tùy biến (nếu dùng) */
+.custom-control {
+  width: auto;
+  padding: 0.75rem;
+  background: transparent !important;
+  border: 0 !important;
+  opacity: 1;
+}
+.custom-control .control-icon {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--bs-emphasis-color);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* ---------- Section title ---------- */
+.section-title {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+/* ---------- Collection / Category (ảnh to, chữ đè) ---------- */
+.collection-box {
+  aspect-ratio: 1/1;
+  border: 1px solid var(--bs-border-color);
+  box-shadow: var(--shadow);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  max-width: 400px;
+  margin: auto;
+  background: #fff;
+  border-radius: var(--rounded);
+}
+.collection-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease, filter 0.3s ease;
+}
+.collection-box:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+}
+.collection-box:hover img {
+  transform: scale(1.08);
+  filter: brightness(80%);
+}
+.collection-overlay {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  color: #fff;
+}
+.collection-overlay h3 {
+  font-size: 1.3rem;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
+}
+
+/* (Nếu bạn vẫn dùng cat-card ở trang khác, giữ khối này) */
+.cat-card {
+  position: relative;
+  background: #f8f9fa;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.cat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+}
+.cat-card .object-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cat-card .cat-title {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(4px);
+  padding: 0.4rem 0.7rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  color: #111;
+}
+
+/* ---------- Product card ---------- */
+.product-card {
+  border: 1px solid var(--bs-border-color);
+  box-shadow: var(--shadow);
+}
+.product-card .object-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.product-card:hover .object-cover {
+  transform: scale(1.05);
+}
+
+.product-card .wish-btn {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  border: 0;
+  background: rgba(255, 255, 255, 0.85);
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  transition: 0.2s;
+}
+.product-card .wish-btn:hover {
+  background: #fff;
+}
+
+.price {
+  font-weight: 700;
+}
+.price .old {
+  color: var(--bs-secondary-color);
+  text-decoration: line-through;
+  font-weight: 500;
+}
+
+/* ---------- Utilities ---------- */
+.rounded-4 {
+  border-radius: var(--rounded) !important;
+}
+.object-cover {
+  object-fit: cover;
+}
+
+/* ---------- Dark mode tweaks ---------- */
+[data-bs-theme="dark"] .custom-control .control-icon {
+  color: #fff;
+}
+
+/* ---------- Footer ---------- */
+.site-footer .ft-title {
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+.site-footer .ft-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.site-footer .ft-list li {
+  margin-bottom: 0.45rem;
+}
+.site-footer .ft-list a {
+  color: var(--bs-body-color);
+  text-decoration: none;
+}
+.site-footer .ft-list a:hover {
+  text-decoration: underline;
+}
+.site-footer hr {
+  border-color: var(--bs-border-color);
+  opacity: 1;
+}
+
+.ft-social img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  filter: grayscale(100%);
+  opacity: 0.9;
+  transition: 0.2s;
+}
+.ft-social img:hover {
+  filter: none;
+  opacity: 1;
+}
+
+.pay-icon {
+  height: 34px;
+  width: auto;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.5rem;
+  background: var(--bs-body-bg);
+}
+.ft-badge {
+  height: 40px;
+  width: auto;
+}
+
+.ft-bottom-links .list-inline-item:not(:last-child)::after {
+  content: "•";
+  color: var(--bs-secondary-color);
+  margin: 0 0.5rem 0 0.6rem;
+}
+.ft-bottom-links a {
+  color: var(--bs-body-color);
+  text-decoration: none;
+}
+.ft-bottom-links a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 576px) {
+  .hero-img {
+    height: 340px;
+  } /* giảm chiều cao ở mobile */
+  .pay-icon {
+    height: 30px;
+  }
+}

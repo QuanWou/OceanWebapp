@@ -1,0 +1,6 @@
+[2025-10-17 22:51:24] RAW: {"customer":{"fullname":"hải","phone":"0393970358","address":"Hanoi, Vietnam"},"items":[{"product_id":0,"variant_id":0,"name":"Vanessa Dress","price":399000,"qty":1,"image":"assets/img/anh20.jpg"},{"product_id":18,"variant_id":0,"name":"Vanessa Dress","price":399000,"qty":1,"image":"assets/img/anh20.jpg"}],"amounts":{"subtotal":798000,"shipping":0,"total":798000},"payment_method":"COD"}
+[2025-10-17 22:51:24] Inserted don_hang id=3 code=OD251017225124E3DCD7 total=798000
+[2025-10-17 22:51:24] ERROR: Unknown column 'san_pham_id' in 'field list'
+[2025-10-17 23:08:31] RAW: {"customer":{"fullname":"Trung Quan","phone":"0393970358","address":"Hanoi, Vietnam"},"items":[{"product_id":18,"variant_id":0,"name":"Vanessa Dress","price":399000,"qty":1,"image":"assets/img/anh20.jpg"},{"product_id":0,"variant_id":0,"name":"Vanessa Dress","price":399000,"qty":1,"image":"assets/img/anh20.jpg"},{"product_id":19,"variant_id":0,"name":"Flora dress","price":274000,"qty":2,"image":"assets/img/anh21.jpg"},{"product_id":0,"variant_id":0,"name":"Flora dress","price":274000,"qty":2,"image":"assets/img/anh21.jpg"}],"amounts":{"subtotal":1894000,"shipping":0,"total":1894000},"payment_method":"COD"}
+[2025-10-17 23:08:31] Inserted don_hang id=4 code=OD251017230831123E4C total=1894000
+[2025-10-17 23:08:31] ERROR: Unknown column 'san_pham_id' in 'field list'
