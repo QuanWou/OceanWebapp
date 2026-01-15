@@ -1,0 +1,11 @@
+﻿.vscode/
+.idea/
+node_modules/
+vendor/
+dist/
+out/
+bin/
+target/
+*.log
+.DS_Store
+Thumbs.db

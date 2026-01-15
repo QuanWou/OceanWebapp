@@ -4,3 +4,104 @@
 [2025-10-17 23:08:31] RAW: {"customer":{"fullname":"Trung Quan","phone":"0393970358","address":"Hanoi, Vietnam"},"items":[{"product_id":18,"variant_id":0,"name":"Vanessa Dress","price":399000,"qty":1,"image":"assets/img/anh20.jpg"},{"product_id":0,"variant_id":0,"name":"Vanessa Dress","price":399000,"qty":1,"image":"assets/img/anh20.jpg"},{"product_id":19,"variant_id":0,"name":"Flora dress","price":274000,"qty":2,"image":"assets/img/anh21.jpg"},{"product_id":0,"variant_id":0,"name":"Flora dress","price":274000,"qty":2,"image":"assets/img/anh21.jpg"}],"amounts":{"subtotal":1894000,"shipping":0,"total":1894000},"payment_method":"COD"}
 [2025-10-17 23:08:31] Inserted don_hang id=4 code=OD251017230831123E4C total=1894000
 [2025-10-17 23:08:31] ERROR: Unknown column 'san_pham_id' in 'field list'
+[2025-10-18 05:17:44] RAW: {"customer":{"fullname":"f","phone":"0912345678","address":"ds"},"items":[{"product_id":19,"variant_id":0,"name":"Flora dress","price":274000,"qty":2,"image":"assets/img/anh21.jpg"}],"amounts":{"subtotal":548000,"shipping":0,"total":548000},"payment_method":"COD"}
+[2025-10-18 05:17:44] Inserted don_hang id=1 code=OD25101805174430BFE5 total=548000
+[2025-10-18 05:17:44] ERROR: Unknown column 'san_pham_id' in 'field list'
+[2025-10-18 11:09:02] RAW: {"customer":{"fullname":"Phan Lý Tâm Ngu","phone":"0912345678","address":"Phu Tho"},"items":[{"product_id":18,"variant_id":0,"name":"Vanessa Dress","price":399000,"qty":1,"image":"assets/img/anh20.jpg"},{"product_id":0,"variant_id":0,"name":"Vanessa Dress","price":399000,"qty":1,"image":"assets/img/anh20.jpg"}],"amounts":{"subtotal":798000,"shipping":0,"total":798000},"payment_method":"COD"}
+[2025-10-18 11:09:02] Inserted don_hang id=2 code=OD25101811090207C4E6 total=798000
+[2025-10-18 11:09:02] ERROR: Unknown column 'san_pham_id' in 'field list'
+[2025-10-19 18:51:11] RAW: {"customer":{"fullname":"Trung Quan","phone":"0393970358","address":"Hanoi, Vietnam"},"items":[{"product_id":18,"variant_id":0,"name":"Vanessa Dress","price":399000,"qty":1,"image":"assets/img/anh20.jpg"},{"product_id":0,"variant_id":0,"name":"Vanessa Dress","price":399000,"qty":1,"image":"assets/img/anh20.jpg"}],"amounts":{"subtotal":798000,"shipping":0,"total":798000},"payment_method":"COD"}
+[2025-10-19 18:51:11] Inserted don_hang id=5 code=OD2510191851113E41E0 total=798000
+[2025-10-19 18:51:11] ERROR: Unknown column 'san_pham_id' in 'field list'
+[2025-10-19 19:06:53] RAW: {"customer":{"fullname":"Trung Quan","phone":"0393970358","address":"Hanoi, Vietnam"},"items":[{"product_id":14,"variant_id":0,"name":"Garment Dress","price":499000,"qty":2,"image":"assets/img/anh16.jpg"},{"product_id":0,"variant_id":0,"name":"Garment Dress","price":499000,"qty":2,"image":"assets/img/anh16.jpg"},{"product_id":13,"variant_id":0,"name":"Dotie Dress","price":379000,"qty":3,"image":"assets/img/anh15.jpg"},{"product_id":0,"variant_id":0,"name":"Dotie Dress","price":379000,"qty":1,"image":"assets/img/anh15.jpg"}],"amounts":{"subtotal":3512000,"shipping":0,"total":3512000},"payment_method":"COD"}
+[2025-10-19 19:06:53] Inserted don_hang id=6 code=OD2510191906530F2E72 total=3512000
+[2025-10-19 19:06:53] ERROR: Unknown column 'san_pham_id' in 'field list'
+[2025-10-19 19:28:08] RAW: {"customer":{"fullname":"hải","phone":"0393970358","address":"Hanoi, Vietnam"},"items":[{"product_id":14,"variant_id":0,"name":"Garment Dress","price":499000,"qty":1,"image":"assets/img/anh16.jpg"},{"product_id":18,"variant_id":0,"name":"Vanessa Dress","price":399000,"qty":1,"image":"assets/img/anh20.jpg"}],"amounts":{"subtotal":898000,"shipping":0,"total":898000},"payment_method":"COD"}
+[2025-10-19 19:28:08] Inserted don_hang id=7 code=OD251019192808799C4D total=898000
+[2025-10-19 19:28:08] ERROR: Unknown column 'san_pham_id' in 'field list'
+[2025-10-20 07:41:04] RAW: {"customer":{"fullname":"hải","phone":"0393970358","address":"Hanoi, Vietnam"},"items":[{"product_id":17,"variant_id":0,"name":"Ariel Dress","price":359000,"qty":2,"image":"assets/img/anh19.jpg"},{"product_id":3,"variant_id":0,"name":"Mabel Dress","price":0,"qty":1,"image":"assets/img/anh04.jpg"},{"product_id":2,"variant_id":0,"name":"Amelie Kate Dress","price":0,"qty":40,"image":"assets/img/anh03.jpg"},{"product_id":1,"variant_id":0,"name":"Minji Dress","price":0,"qty":9,"image":"assets/img/default-product.jpg"}],"amounts":{"subtotal":718000,"shipping":0,"total":718000},"payment_method":"COD"}
+[2025-10-20 07:41:04] Inserted don_hang id=8 code=OD251020074104E6439D total=718000
+[2025-10-20 07:41:04] ERROR: Unknown column 'san_pham_id' in 'field list'
+[2025-10-20 07:47:49] RAW: {"customer":{"fullname":"hải","phone":"0393970358","address":"Hanoi, Vietnam"},"items":[{"product_id":18,"variant_id":0,"name":"Vanessa Dress","price":399000,"qty":1,"image":"assets/img/anh20.jpg"},{"product_id":0,"variant_id":0,"name":"Vanessa Dress","price":399000,"qty":1,"image":"assets/img/anh20.jpg"},{"product_id":17,"variant_id":0,"name":"Ariel Dress","price":359000,"qty":3,"image":"assets/img/anh19.jpg"},{"product_id":0,"variant_id":0,"name":"Ariel Dress","price":359000,"qty":3,"image":"assets/img/anh19.jpg"}],"amounts":{"subtotal":2952000,"shipping":0,"total":2952000},"payment_method":"COD"}
+[2025-10-20 07:47:49] Inserted don_hang id=9 code=OD251020074749CC9B13 total=2952000
+[2025-10-20 07:47:49] ERROR: Unknown column 'san_pham_id' in 'field list'
+[2025-10-20 07:49:02] RAW: {"customer":{"fullname":"hải","phone":"0393970358","address":"Hanoi, Vietnam"},"items":[{"product_id":10,"variant_id":11,"name":"Yasmin dress","price":399000,"qty":1,"image":"assets/img/anh12.jpg"},{"product_id":18,"variant_id":0,"name":"Vanessa Dress","price":399000,"qty":2,"image":"assets/img/anh20.jpg"},{"product_id":18,"variant_id":19,"name":"Vanessa Dress","price":399000,"qty":5,"image":"assets/img/anh20.jpg"}],"amounts":{"subtotal":3192000,"shipping":0,"total":3192000},"payment_method":"COD"}
+[2025-10-20 07:49:02] Inserted don_hang id=10 code=OD25102007490278B563 total=3192000
+[2025-10-20 07:49:02] ERROR: Unknown column 'san_pham_id' in 'field list'
+[2025-12-07 09:24:21] RAW: {"customer":{"fullname":"DO TRUNG QUAN","phone":"0393970358","address":"THON THI TU DONG TIEN TRIEU SON THANH HOA-PHUONG CAT LINH-QUAN DONG DA-THANH PHO HA NOI-VIET NAM"},"items":[{"product_id":18,"variant_id":0,"name":"Vanessa Dress","price":399000,"qty":26,"image":"assets/img/anh20.jpg"}],"amounts":{"subtotal":10374000,"shipping":0,"total":10374000},"payment_method":"COD"}
+[2025-12-07 09:24:21] Inserted don_hang id=11 code=OD251207092421BA13DD total=10374000
+[2025-12-07 09:24:21] ERROR: Unknown column 'san_pham_id' in 'field list'
+[2025-12-07 10:28:03] RAW: {"customer":{"fullname":"DO TRUNG QUAN","phone":"0393970358","address":"Số nhà 36,ngõ 199 Hồ Tùng Mậu ,Nam Từ Liêm, Hà Nội"},"items":[{"product_id":19,"variant_id":0,"name":"Flora dress","price":274000,"qty":3,"image":"assets/img/anh21.jpg"}],"amounts":{"subtotal":822000,"shipping":0,"total":822000},"payment_method":"COD"}
+[2025-12-07 10:28:03] Inserted don_hang id=12 code=OD251207102803A41B08 total=822000
+[2025-12-07 10:28:03] ERROR: Unknown column 'san_pham_id' in 'field list'
+[2025-12-07 10:28:59] RAW: {"customer":{"fullname":"DO TRUNG QUAN","phone":"0393970358","address":"Số nhà 36,ngõ 199 Hồ Tùng Mậu ,Nam Từ Liêm, Hà Nội"},"items":[{"product_id":18,"variant_id":0,"name":"Vanessa Dress","price":399000,"qty":2,"image":"assets/img/anh20.jpg"}],"amounts":{"subtotal":798000,"shipping":0,"total":798000},"payment_method":"COD"}
+[2025-12-07 10:28:59] Inserted don_hang id=13 code=OD2512071028597CC157 total=798000
+[2025-12-07 10:28:59] ERROR: Unknown column 'san_pham_id' in 'field list'
+[2025-12-07 10:32:13] RAW: {"customer":{"fullname":"DO TRUNG QUAN","phone":"0393970358","address":"Số nhà 36,ngõ 199 Hồ Tùng Mậu ,Nam Từ Liêm, Hà Nội"},"items":[{"product_id":18,"variant_id":0,"name":"Vanessa Dress","price":399000,"qty":1,"image":"assets/img/anh20.jpg"}],"amounts":{"subtotal":399000,"shipping":30000,"total":429000},"payment_method":"COD"}
+[2025-12-07 10:32:13] Inserted don_hang id=14 code=OD251207103213B6FFD8 total=429000
+[2025-12-07 10:32:13] ERROR: Unknown column 'san_pham_id' in 'field list'
+[2025-12-07 10:36:27] RAW: {"customer":{"fullname":"DO TRUNG QUAN","phone":"0393970358","address":"Số nhà 36,ngõ 199 Hồ Tùng Mậu ,Nam Từ Liêm, Hà Nội"},"items":[{"product_id":18,"variant_id":0,"name":"Vanessa Dress","price":399000,"qty":1,"image":"assets/img/anh20.jpg"}],"amounts":{"subtotal":399000,"shipping":30000,"total":429000},"payment_method":"COD"}
+[2025-12-07 10:36:27] Inserted don_hang id=15 code=OD251207103627C53D31 total=429000
+[2025-12-07 10:36:27] ERROR: Commands out of sync; you can't run this command now
+[2025-12-07 11:22:03] RAW: {"customer":{"fullname":"DO TRUNG QUAN","phone":"0393970358","address":"THON THI TU DONG TIEN TRIEU SON THANH HOA-PHUONG CAT LINH-QUAN DONG DA-THANH PHO HA NOI-VIET NAM"},"items":[{"product_id":18,"variant_id":0,"name":"Vanessa Dress","price":399000,"qty":3,"image":"assets/img/anh20.jpg"},{"product_id":16,"variant_id":0,"name":"Louisa dress","price":399000,"qty":1,"image":"assets/img/anh18.jpg"}],"amounts":{"subtotal":1596000,"shipping":0,"total":1596000},"payment_method":"COD"}
+[2025-12-07 11:22:03] Inserted don_hang id=16 code=OD251207112203EA3F00 total=1596000
+[2025-12-07 11:22:03] VERIFY: {"id":16,"ma_don_hang":"OD251207112203EA3F00","tong_tien":"1596000.00"}
+[2025-12-07 11:38:52] RAW: {"customer":{"fullname":"DO TRUNG QUAN","phone":"0393970358","address":"THON THI TU DONG TIEN TRIEU SON THANH HOA-PHUONG CAT LINH-QUAN DONG DA-THANH PHO HA NOI-VIET NAM"},"items":[{"product_id":14,"variant_id":0,"name":"Garment Dress","price":499000,"qty":1,"image":"assets/img/anh16.jpg"}],"amounts":{"subtotal":499000,"shipping":30000,"total":529000},"payment_method":"COD"}
+[2025-12-07 11:38:52] Inserted don_hang id=17 code=OD251207113852BFDB73 total=529000
+[2025-12-07 11:38:52] VERIFY: {"id":17,"ma_don_hang":"OD251207113852BFDB73","tong_tien":"529000.00"}
+[2025-12-07 13:43:40] RAW: {"customer":{"fullname":"DO TRUNG QUAN","phone":"0393970358","address":"THON THI TU DONG TIEN TRIEU SON THANH HOA-PHUONG CAT LINH-QUAN DONG DA-THANH PHO HA NOI-VIET NAM","note":""},"items":[{"product_id":18,"variant_id":0,"name":"Vanessa Dress","price":399000,"qty":13,"image":"assets/img/anh20.jpg"},{"product_id":14,"variant_id":0,"name":"Garment Dress","price":499000,"qty":1,"image":"assets/img/anh16.jpg"}],"amounts":{"subtotal":5686000,"shipping":0,"total":5686000},"payment_method":"COD"}
+[2025-12-07 13:43:40] Inserted don_hang id=18 code=OD251207134340DBA2B9 total=5686000
+[2025-12-07 13:43:40] VERIFY: {"id":18,"ma_don_hang":"OD251207134340DBA2B9","tong_tien":"5686000.00"}
+[2025-12-08 06:37:39] RAW: {"customer":{"fullname":"DO TRUNG QUAN","phone":"89567898765432","address":"45676543","note":""},"items":[{"product_id":18,"variant_id":0,"name":"Vanessa Dress","price":399000,"qty":24,"image":"assets/img/anh20.jpg"},{"product_id":14,"variant_id":15,"name":"Garment Dress","price":499000,"qty":4,"image":"assets/img/anh16.jpg"},{"product_id":14,"variant_id":0,"name":"Garment Dress","price":499000,"qty":5,"image":"assets/img/anh16.jpg"},{"product_id":22,"variant_id":28,"name":"Daphne Dress","price":234000,"qty":5,"image":"assets/img/products/1765172217_a0f3745e0524.jpg"}],"amounts":{"subtotal":15237000,"shipping":0,"total":15237000},"payment_method":"COD"}
+[2025-12-08 06:37:39] Inserted don_hang id=19 code=OD2512080637392057E3 total=15237000
+[2025-12-08 06:37:39] VERIFY: {"id":19,"ma_don_hang":"OD2512080637392057E3","tong_tien":"15237000.00"}
+[2025-12-08 07:12:10] RAW: {"customer":{"fullname":"hải","phone":"0393970358","address":"Số nhà 36,ngõ 199 Hồ Tùng Mậu ,Nam Từ Liêm, Hà Nội","note":""},"items":[{"product_id":14,"variant_id":15,"name":"Garment Dress","price":499000,"qty":81,"image":"assets/img/anh16.jpg"},{"product_id":18,"variant_id":0,"name":"Vanessa Dress","price":399000,"qty":8,"image":"assets/img/anh20.jpg"}],"amounts":{"subtotal":43611000,"shipping":0,"total":43611000},"payment_method":"COD"}
+[2025-12-08 07:12:10] Inserted don_hang id=20 code=OD2512080712102781BE total=43611000
+[2025-12-08 07:12:10] VERIFY: {"id":20,"ma_don_hang":"OD2512080712102781BE","tong_tien":"43611000.00"}
+[2025-12-10 11:03:44] RAW: {"customer":{"fullname":"Quan","phone":"0484848484","address":"hjhdfshjfsdhjsdhjhj","note":""},"items":[{"product_id":18,"variant_id":0,"name":"Vanessa Dress","price":399000,"qty":1,"image":"assets/img/anh20.jpg"}],"amounts":{"subtotal":399000,"shipping":30000,"total":429000},"payment_method":"COD"}
+[2025-12-10 11:03:44] Inserted don_hang id=21 code=OD2512101103441CC071 total=429000
+[2025-12-10 11:03:44] VERIFY: {"id":21,"ma_don_hang":"OD2512101103441CC071","tong_tien":"429000.00"}
+[2025-12-10 11:24:11] RAW: {"customer":{"fullname":"Quan","phone":"0484848484","address":"45676543","note":""},"items":[{"product_id":14,"variant_id":0,"name":"Garment Dress","price":499000,"qty":1,"image":"assets/img/anh16.jpg"},{"product_id":18,"variant_id":0,"name":"Vanessa Dress","price":399000,"qty":3,"image":"assets/img/anh20.jpg"}],"amounts":{"subtotal":1696000,"shipping":0,"total":1696000},"payment_method":"COD"}
+[2025-12-10 11:24:11] Inserted don_hang id=22 code=OD251210112411226521 total=1696000
+[2025-12-10 11:24:11] VERIFY: {"id":22,"ma_don_hang":"OD251210112411226521","tong_tien":"1696000.00"}
+[2025-12-10 11:42:45] RAW: {"customer":{"fullname":"DO TRUNG QUAN","phone":"89567898765432","address":"hjhdfshjfsdhjsdhjhj","note":""},"items":[{"product_id":22,"variant_id":28,"name":"Daphne Dress","price":234000,"qty":1,"image":"assets/img/products/1765208615_f71744fecfa8.jpg"}],"amounts":{"subtotal":234000,"shipping":30000,"total":264000},"payment_method":"COD"}
+[2025-12-10 11:42:45] Inserted don_hang id=23 code=OD2512101142452F5785 total=264000
+[2025-12-10 11:42:45] VERIFY: {"id":23,"ma_don_hang":"OD2512101142452F5785","tong_tien":"264000.00"}
+[2025-12-10 12:27:26] RAW: {"customer":{"fullname":"DO TRUNG QUAN","phone":"0484848484","address":"hjhdfshjfsdhjsdhjhj","note":""},"items":[{"product_id":22,"variant_id":0,"name":"Daphne Dress","price":234000,"qty":1,"image":"assets/img/products/1765172217_a0f3745e0524.jpg"}],"amounts":{"subtotal":234000,"shipping":30000,"total":264000},"payment_method":"COD"}
+[2025-12-10 12:27:26] Inserted don_hang id=24 code=OD251210122726B85E94 total=264000
+[2025-12-10 12:27:26] ERROR: Unknown column 'san_pham_id' in 'where clause'
+[2025-12-10 12:32:14] RAW: {"customer":{"fullname":"DO TRUNG QUAN","phone":"0484848484","address":"hjhdfshjfsdhjsdhjhj","note":""},"items":[{"product_id":22,"variant_id":0,"name":"Daphne Dress","price":234000,"qty":1,"image":"assets/img/products/1765172217_a0f3745e0524.jpg"}],"amounts":{"subtotal":234000,"shipping":30000,"total":264000},"payment_method":"COD"}
+[2025-12-10 12:32:14] Inserted don_hang id=25 code=OD251210123214588912 total=264000
+[2025-12-10 12:32:14] ERROR: Sản phẩm #22 chưa có biến thể nên không thể trừ tồn kho (bảng ton_kho chỉ theo bien_the_id).
+[2025-12-10 12:32:39] RAW: {"customer":{"fullname":"DO TRUNG QUAN","phone":"0484848484","address":"hjhdfshjfsdhjsdhjhj","note":""},"items":[{"product_id":22,"variant_id":0,"name":"Daphne Dress","price":234000,"qty":1,"image":"assets/img/products/1765172217_a0f3745e0524.jpg"}],"amounts":{"subtotal":234000,"shipping":30000,"total":264000},"payment_method":"COD"}
+[2025-12-10 12:32:39] Inserted don_hang id=26 code=OD25121012323926280C total=264000
+[2025-12-10 12:32:39] ERROR: Sản phẩm #22 chưa có biến thể nên không thể trừ tồn kho (bảng ton_kho chỉ theo bien_the_id).
+[2025-12-10 12:35:43] RAW: {"customer":{"fullname":"DO TRUNG QUAN","phone":"0484848484","address":"hjhdfshjfsdhjsdhjhj","note":""},"items":[{"product_id":22,"variant_id":0,"name":"Daphne Dress","price":234000,"qty":2,"image":"assets/img/products/1765172217_a0f3745e0524.jpg"}],"amounts":{"subtotal":468000,"shipping":30000,"total":498000},"payment_method":"COD"}
+[2025-12-10 12:35:43] Inserted don_hang id=27 code=OD25121012354316F482 total=498000
+[2025-12-10 12:35:43] WARN: product 22 không có variant_id, bỏ qua trừ tồn kho.
+[2025-12-10 12:35:43] VERIFY: {"id":27,"ma_don_hang":"OD25121012354316F482","tong_tien":"498000.00"}
+[2025-12-10 12:36:18] RAW: {"customer":{"fullname":"DO TRUNG QUAN","phone":"0484848484","address":"hjhdfshjfsdhjsdhjhj","note":""},"items":[{"product_id":19,"variant_id":0,"name":"Flora dress","price":274000,"qty":1,"image":"assets/img/anh21.jpg"}],"amounts":{"subtotal":274000,"shipping":30000,"total":304000},"payment_method":"COD"}
+[2025-12-10 12:36:18] Inserted don_hang id=28 code=OD251210123618CE75AC total=304000
+[2025-12-10 12:36:18] WARN: product 19 không có variant_id, bỏ qua trừ tồn kho.
+[2025-12-10 12:36:18] VERIFY: {"id":28,"ma_don_hang":"OD251210123618CE75AC","tong_tien":"304000.00"}
+[2025-12-10 12:49:43] RAW: {"customer":{"fullname":"DO TRUNG QUAN","phone":"0484848484","address":"hjhdfshjfsdhjsdhjhj","note":""},"items":[{"product_id":22,"variant_id":0,"name":"Daphne Dress","price":234000,"qty":2,"image":"assets/img/products/1765172217_a0f3745e0524.jpg"}],"amounts":{"subtotal":468000,"shipping":30000,"total":498000},"payment_method":"COD"}
+[2025-12-10 12:49:43] Inserted don_hang id=29 code=OD251210124943B50003 total=498000
+[2025-12-10 12:49:43] VERIFY: {"id":29,"ma_don_hang":"OD251210124943B50003","tong_tien":"498000.00"}
+[2025-12-13 20:33:03] RAW: {"customer":{"fullname":"DO TRUNG QUAN","phone":"0484848484","address":"hjhdfshjfsdhjsdhjhj","note":""},"items":[{"product_id":18,"variant_id":23,"name":"Vanessa Dress","price":399000,"qty":13,"image":"assets/img/anh20.jpg"},{"product_id":18,"variant_id":0,"name":"Vanessa Dress","price":399000,"qty":1,"image":"assets/img/anh20.jpg"},{"product_id":19,"variant_id":0,"name":"Flora dress","price":274000,"qty":5,"image":"assets/img/anh21.jpg"}],"amounts":{"subtotal":6956000,"shipping":0,"total":6956000},"payment_method":"COD"}
+[2025-12-13 20:33:03] Inserted don_hang id=19 code=OD251213203303129D47 total=6956000
+[2025-12-13 20:33:03] VERIFY: {"id":19,"ma_don_hang":"OD251213203303129D47","tong_tien":"6956000.00"}
+[2025-12-16 14:43:46] RAW: {"customer":{"fullname":"DO TRUNG QUAN","phone":"0393970358","address":"ghhghgfgh","note":""},"items":[{"product_id":18,"variant_id":0,"name":"Vanessa Dress","price":399000,"qty":2,"image":"assets/img/anh20.jpg"}],"amounts":{"subtotal":798000,"shipping":0,"total":798000},"payment_method":"COD"}
+[2025-12-16 14:43:46] Inserted don_hang id=20 code=OD251216144346BC4765 total=798000
+[2025-12-16 14:43:46] VERIFY: {"id":20,"ma_don_hang":"OD251216144346BC4765","tong_tien":"798000.00"}
+[2025-12-16 15:20:45] RAW: {"customer":{"fullname":"DO TRUNG QUAN","phone":"0393970358","address":"ghhghgfgh","note":""},"items":[{"product_id":18,"variant_id":0,"name":"Vanessa Dress","price":399000,"qty":40,"image":"assets/img/anh20.jpg"},{"product_id":18,"variant_id":23,"name":"Vanessa Dress","price":399000,"qty":1,"image":"assets/img/anh20.jpg"}],"amounts":{"subtotal":16359000,"shipping":0,"total":16359000},"payment_method":"COD"}
+[2025-12-16 15:20:45] Inserted don_hang id=21 code=OD251216152045CC4267 total=16359000
+[2025-12-16 15:20:45] VERIFY: {"id":21,"ma_don_hang":"OD251216152045CC4267","tong_tien":"16359000.00"}
+[2025-12-17 06:02:04] RAW: {"customer":{"fullname":"DO TRUNG QUAN","phone":"0484848484","address":"hjhdfshjfsdhjsdhjhj","note":""},"items":[{"product_id":14,"variant_id":0,"name":"Garment Dress","price":499000,"qty":4,"image":"assets/img/anh16.jpg"}],"amounts":{"subtotal":1996000,"shipping":0,"total":1996000},"payment_method":"COD"}
+[2025-12-17 06:02:04] Inserted don_hang id=19 code=OD25121706020424C303 total=1996000
+[2025-12-17 06:02:04] VERIFY: {"id":19,"ma_don_hang":"OD25121706020424C303","tong_tien":"1996000.00"}
+[2025-12-17 07:54:24] RAW: {"customer":{"fullname":"DO TRUNG QUAN","phone":"0484848484","address":"hjhdfshjfsdhjsdhjhj","note":""},"items":[{"product_id":17,"variant_id":18,"name":"Ariel Dress","price":359000,"qty":7,"image":"assets/img/anh19.jpg"}],"amounts":{"subtotal":2513000,"shipping":0,"total":2513000},"payment_method":"COD"}
+[2025-12-17 07:54:24] Inserted don_hang id=20 code=OD2512170754243AD0AF total=2513000
+[2025-12-17 07:54:24] VERIFY: {"id":20,"ma_don_hang":"OD2512170754243AD0AF","tong_tien":"2513000.00"}
+[2025-12-17 08:04:34] RAW: {"customer":{"fullname":"DO TRUNG QUAN","phone":"0484848484","address":"hjhdfshjfsdhjsdhjhj","note":""},"items":[{"product_id":17,"variant_id":18,"name":"Ariel Dress","price":359000,"qty":9,"image":"assets/img/anh19.jpg"}],"amounts":{"subtotal":3231000,"shipping":0,"total":3231000},"payment_method":"COD"}
+[2025-12-17 08:04:34] Inserted don_hang id=21 code=OD2512170804344D9712 total=3231000
+[2025-12-17 08:04:34] VERIFY: {"id":21,"ma_don_hang":"OD2512170804344D9712","tong_tien":"3231000.00"}

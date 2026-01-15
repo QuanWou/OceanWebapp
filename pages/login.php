@@ -1,79 +1,142 @@
 <?php
 if (!defined('LAYOUT_INCLUDED')) {
-  header('Location: ../index.php?page=home');
-  exit;
+    define('LAYOUT_INCLUDED', true);
+    include __DIR__ . '/../includes/header.php';
 }
+
 $pageTitle  = 'Đăng nhập - OCEAN Store';
 $activePage = 'login';
-include __DIR__ . '/includes/header.php';
 ?>
 
 <main class="flex-grow-1 d-flex align-items-center justify-content-center py-5">
-  <div class="card shadow p-4" style="max-width: 420px; width: 100%;">
-    <h3 class="text-center mb-4">Welcome Back 👋</h3>
+  <div class="auth-card">
+    <h3>Welcome Back 👋</h3>
 
-    <!-- Form đăng nhập -->
-    <form action="auth/login.php" method="POST">
+    <?php if (isset($_GET['error'])): ?>
+      <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <?= htmlspecialchars($_GET['error'], ENT_QUOTES, 'UTF-8') ?>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    <?php endif; ?>
+
+    <?php if (isset($_GET['success'])): ?>
+      <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <?= htmlspecialchars($_GET['success'], ENT_QUOTES, 'UTF-8') ?>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    <?php endif; ?>
+
+    <form id="loginForm" action="auth/login.php" method="POST" novalidate>
+      <!-- CSRF -->
+      <input type="hidden" name="csrf_token"
+             value="<?= htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8') ?>">
+
+      <!-- Email -->
       <div class="mb-3">
-        <label class="form-label">Email address</label>
-        <input type="email" name="email" class="form-control" placeholder="Enter your email" required />
+        <label class="form-label fw-semibold" for="email">Email address</label>
+        <input
+          type="email"
+          name="email"
+          id="email"
+          class="form-control"
+          placeholder="Enter your email"
+          required
+        />
+        <div class="invalid-feedback">Vui lòng nhập email hợp lệ.</div>
       </div>
 
+      <!-- Password -->
       <div class="mb-3">
-        <label class="form-label">Password</label>
-        <input type="password" name="password" class="form-control" placeholder="Enter your password" required />
+        <label class="form-label fw-semibold" for="password">Password</label>
+        <input
+          type="password"
+          name="password"
+          id="password"
+          class="form-control"
+          placeholder="Enter your password"
+          required
+          minlength="6"
+        />
+        <div class="invalid-feedback">Mật khẩu phải có ít nhất 6 ký tự.</div>
       </div>
 
-      <div class="d-flex justify-content-between mb-3">
+      <!-- Remember + Quên mật khẩu -->
+      <div class="d-flex justify-content-between mb-4 align-items-center">
         <div class="form-check">
-          <input type="checkbox" class="form-check-input" id="remember" />
+          <input type="checkbox" class="form-check-input" id="remember" name="remember">
           <label for="remember" class="form-check-label">Remember me</label>
         </div>
         <a href="#" class="text-decoration-none small">Quên mật khẩu?</a>
       </div>
 
-      <button type="submit" class="btn btn-primary w-100 mb-3">Login</button>
+      <!-- Nút đăng nhập -->
+      <button type="submit" class="btn btn-primary w-100 mb-3">Đăng nhập</button>
 
+      <!-- Link đăng ký -->
       <p class="text-center small mb-0">
         Bạn chưa có tài khoản?
-        <a href="?page=register" class="text-primary fw-semibold">Đăng ký</a>
+        <a href="?page=register" class="fw-semibold">Đăng ký ngay</a>
       </p>
-    </form><?php
-// pages/login.php
-if (!defined('LAYOUT_INCLUDED')) {  // chỉ cho phép đi qua index.php
-  header('Location: ../index.php?page=login'); exit;
-}
-require_once __DIR__ . '/../includes/session.php';
-require_once __DIR__ . '/../includes/db_connect.php';
-
-$activePage = 'login';
-$pageTitle  = 'Đăng nhập - OCEAN';
-?>
-
-<!-- form login ở đây, KHÔNG include header/footer -->
-<div class="container py-5" style="max-width:640px">
-  <div class="card p-4 shadow-sm border-0">
-    <h3 class="text-center mb-4">Welcome Back 👋</h3>
-    <form method="post" action="auth/login.php" autocomplete="on">
-      <div class="mb-3">
-        <label class="form-label">Email address</label>
-        <input type="email" name="email" class="form-control" required />
-      </div>
-      <div class="mb-3">
-        <label class="form-label">Password</label>
-        <input type="password" name="password" class="form-control" required />
-      </div>
-      <div class="form-check mb-3">
-        <input class="form-check-input" type="checkbox" id="remember" name="remember">
-        <label class="form-check-label" for="remember">Remember me</label>
-      </div>
-      <button class="btn btn-primary w-100">Login</button>
     </form>
-    <div class="text-center mt-3">Bạn chưa có tài khoản? <a href="index.php?page=register">Đăng ký</a></div>
-  </div>
-</div>
-
   </div>
 </main>
 
-<?php include __DIR__ . '/includes/footer.php'; ?>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const form = document.querySelector("#loginForm");
+  if (!form) return;
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+    let valid = true;
+
+    // Reset trạng thái
+    email.classList.remove("is-invalid");
+    password.classList.remove("is-invalid");
+
+    // Validate email
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
+    if (!emailPattern.test(email.value.trim())) {
+      email.classList.add("is-invalid");
+      valid = false;
+    }
+
+    // Validate password
+    if (password.value.trim().length < 6) {
+      password.classList.add("is-invalid");
+      valid = false;
+    }
+
+    // Submit nếu hợp lệ
+    if (valid) {
+      form.submit();
+    }
+  });
+
+  // Real-time validation khi người dùng nhập
+  const email = document.getElementById("email");
+  const password = document.getElementById("password");
+
+  email.addEventListener("input", function() {
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
+    if (emailPattern.test(email.value.trim())) {
+      email.classList.remove("is-invalid");
+    }
+  });
+
+  password.addEventListener("input", function() {
+    if (password.value.trim().length >= 6) {
+      password.classList.remove("is-invalid");
+    }
+  });
+});
+</script>
+
+<?php
+if (!defined('LAYOUT_INCLUDED_ONCE')) {
+    include __DIR__ . '/../includes/footer.php';
+}
+?>

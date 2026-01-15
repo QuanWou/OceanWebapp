@@ -1,9 +1,11 @@
 <?php
 // pages/cart.php
+
 if (!defined('LAYOUT_INCLUDED')) {
-  header('Location: ../index.php?page=home');
-  exit;
+    header('Location: ../index.php?page=home');
+    exit;
 }
+
 $pageTitle  = 'Giỏ hàng - OCEAN Store';
 $activePage = 'cart';
 
@@ -11,171 +13,249 @@ require_once __DIR__ . '/../includes/session.php';
 require_once __DIR__ . '/../includes/db_connect.php';
 ?>
 
-<main class="flex-grow-1 py-5">
+<!-- ========== BREADCRUMB ========== -->
+<section class="bg-light py-3">
   <div class="container">
-    <h2 class="fw-semibold mb-4 text-center">🛒 Giỏ hàng của bạn</h2>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="index.php">Trang chủ</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Giỏ hàng</li>
+      </ol>
+    </nav>
+  </div>
+</section>
 
-    <!-- Bảng sản phẩm -->
-    <div class="table-responsive mb-4">
-      <table class="table align-middle">
-        <thead class="table-light">
-          <tr>
-            <th style="width:8%"></th>
-            <th style="width:42%">Sản phẩm</th>
-            <th class="text-end"   style="width:15%">Giá</th>
-            <th                    style="width:15%">Số lượng</th>
-            <th class="text-end"   style="width:15%">Tạm tính</th>
-            <th class="text-end"   style="width:5%"></th>
-          </tr>
-        </thead>
-        <tbody id="cart-table-body"><!-- JS render --></tbody>
-      </table>
+<!-- ========== CART CONTENT ========== -->
+<main class="container py-5">
+  <!-- Header -->
+  <div class="text-center mb-5">
+    <h2 class="fw-bold mb-2" style="font-size: 2rem; letter-spacing: -0.02em;">
+      <i class="bi bi-cart3 me-2"></i>Giỏ hàng của bạn
+    </h2>
+    <p class="text-muted">Quản lý các sản phẩm trong giỏ hàng của bạn</p>
+  </div>
+
+  <div class="row g-4">
+    <!-- Cart Items -->
+    <div class="col-lg-8">
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-0">
+          <!-- Desktop Table View -->
+          <div class="table-responsive d-none d-md-block">
+            <table class="table align-middle mb-0">
+              <thead class="bg-light">
+                <tr>
+                  <th class="border-0 ps-4 py-3" colspan="2">Sản phẩm</th>
+                  <th class="border-0 text-center py-3">Đơn giá</th>
+                  <th class="border-0 text-center py-3">Số lượng</th>
+                  <th class="border-0 text-center py-3">Thành tiền</th>
+                  <th class="border-0 text-center pe-4 py-3"></th>
+                </tr>
+              </thead>
+              <tbody id="cart-table-body">
+                <!-- JS render -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Mobile Card View -->
+          <div class="d-md-none" id="cart-mobile-body">
+            <!-- JS render -->
+          </div>
+        </div>
+      </div>
     </div>
 
-    <!-- Tổng cộng -->
-    <div class="d-flex justify-content-between align-items-center">
-      <a href="index.php?page=products" class="btn btn-outline-secondary">
-        <i class="bi bi-arrow-left"></i> Tiếp tục mua sắm
-      </a>
-      <div class="text-end">
-        <h5>
-          Tổng tiền:
-          <span id="cart-subtotal" class="text-primary fw-bold">0₫</span>
-        </h5>
-        <a href="index.php?page=checkout" class="btn btn-primary mt-2" id="checkout-btn">Thanh toán ngay</a>
+    <!-- Order Summary -->
+    <div class="col-lg-4">
+      <div class="card border-0 shadow-sm rounded-4 sticky-top" style="top: 1rem;">
+        <div class="card-body p-4">
+          <h5 class="fw-bold mb-4">
+            <i class="bi bi-receipt me-2"></i>Tóm tắt đơn hàng
+          </h5>
+
+          <!-- Summary Items -->
+          <div class="mb-3">
+            <div class="d-flex justify-content-between mb-2">
+              <span class="text-muted">Tạm tính</span>
+              <span id="cart-subtotal-preview" class="fw-semibold">0₫</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+              <span class="text-muted">Phí vận chuyển</span>
+              <span class="text-success fw-semibold">Miễn phí</span>
+            </div>
+          </div>
+
+          <hr class="my-3">
+
+          <!-- Total -->
+          <div class="d-flex justify-content-between mb-4">
+            <span class="fw-bold fs-5">Tổng cộng</span>
+            <span id="cart-total" class="fw-bold fs-4 text-primary">0₫</span>
+          </div>
+
+          <!-- Checkout Button -->
+          <a href="index.php?page=checkout" 
+             class="btn btn-dark w-100 btn-lg rounded-pill mb-3 shadow"
+             id="checkout-btn">
+            <i class="bi bi-credit-card me-2"></i>Thanh toán ngay
+          </a>
+
+          <!-- Continue Shopping -->
+          <a href="index.php?page=products" 
+             class="btn btn-outline-secondary w-100 rounded-pill">
+            <i class="bi bi-arrow-left me-2"></i>Tiếp tục mua sắm
+          </a>
+
+          <!-- Features -->
+          <div class="mt-4 pt-4 border-top">
+            <div class="d-flex align-items-center mb-3">
+              <i class="bi bi-shield-check text-success fs-4 me-3"></i>
+              <div class="small">
+                <div class="fw-semibold">Thanh toán an toàn</div>
+                <div class="text-muted">Bảo mật thông tin 100%</div>
+              </div>
+            </div>
+            <div class="d-flex align-items-center">
+              <i class="bi bi-arrow-repeat text-info fs-4 me-3"></i>
+              <div class="small">
+                <div class="fw-semibold">Đổi trả dễ dàng</div>
+                <div class="text-muted">Trong vòng 7 ngày</div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
+
+  <!-- Empty Cart State (Hidden by default) -->
+  <div id="empty-cart" class="text-center py-5" style="display: none;">
+    <div class="mb-4">
+      <i class="bi bi-cart-x text-muted" style="font-size: 5rem;"></i>
+    </div>
+    <h4 class="mb-3">Giỏ hàng của bạn đang trống</h4>
+    <p class="text-muted mb-4">
+      Hãy khám phá các sản phẩm tuyệt vời của chúng tôi!
+    </p>
+    <a href="index.php?page=products" class="btn btn-dark btn-lg rounded-pill px-5">
+      <i class="bi bi-bag me-2"></i>Bắt đầu mua sắm
+    </a>
+  </div>
 </main>
 
-<script>
-// ====== Nếu bạn đã có assets/js/cart-actions.js (ShopCart) thì dùng luôn:
-document.addEventListener('DOMContentLoaded', function () {
-  const hasShopCart = !!(window.ShopCart && typeof ShopCart.renderTable === 'function');
+<style>
+/* Cart Styles */
+.cart-item-card {
+  border-bottom: 1px solid var(--bs-border-color);
+  transition: var(--transition);
+}
 
-  function updateBadge() {
-    // header.js đã nghe 'cart:updated' & 'storage', nhưng gọi lại cho chắc
-    const ev = new CustomEvent('cart:updated', { detail: { items: loadCart().items } });
-    window.dispatchEvent(ev);
+.cart-item-card:last-child {
+  border-bottom: none;
+}
+
+.cart-item-card:hover {
+  background-color: var(--bs-light);
+}
+
+.cart-product-image {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 0.75rem;
+}
+
+.qty-control {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--bs-body-bg);
+}
+
+.qty-control button {
+  border: none;
+  background: transparent;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+  font-weight: 600;
+  color: var(--bs-body-color);
+}
+
+.qty-control button:hover {
+  background: var(--bs-light);
+}
+
+.qty-control input {
+  border: none;
+  width: 60px;
+  text-align: center;
+  font-weight: 600;
+  background: transparent;
+}
+
+.qty-control input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.btn-remove-item {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--bs-border-color);
+  background: var(--bs-body-bg);
+  transition: var(--transition);
+}
+
+.btn-remove-item:hover {
+  background: #dc3545;
+  border-color: #dc3545;
+  color: white;
+  transform: scale(1.1);
+}
+
+/* Sticky summary card */
+@media (min-width: 992px) {
+  .sticky-top {
+    position: sticky;
+    z-index: 1020;
   }
+}
 
-  function loadCart() {
-    const keys = ['SHOP_CART','cart'];
-    for (const k of keys) {
-      try {
-        const arr = JSON.parse(localStorage.getItem(k) || '[]');
-        if (Array.isArray(arr)) return { key: k, items: arr };
-      } catch(e){}
-    }
-    return { key: 'SHOP_CART', items: [] };
+/* Mobile table alternative */
+@media (max-width: 767px) {
+  .cart-product-image {
+    width: 60px;
+    height: 60px;
   }
+}
 
-  function renderFallback() {
-    const tbody = document.getElementById('cart-table-body');
-    const subtotalEl = document.getElementById('cart-subtotal');
-    const btnCheckout = document.getElementById('checkout-btn');
-    const cart = loadCart().items;
-
-    tbody.innerHTML = '';
-    let subtotal = 0;
-
-    if (!cart.length) {
-      tbody.innerHTML = `<tr><td colspan="6" class="text-center text-secondary py-5">Giỏ hàng trống.</td></tr>`;
-      subtotalEl.textContent = '0₫';
-      btnCheckout.classList.add('disabled'); btnCheckout.setAttribute('aria-disabled','true');
-      return;
-    }
-
-    btnCheckout.classList.remove('disabled'); btnCheckout.removeAttribute('aria-disabled');
-
-    cart.forEach((it, idx) => {
-      const line = Number(it.price || 0) * Number(it.qty || 1);
-      subtotal += line;
-      const img = it.image ? it.image.replace(/^\/?assets\//,'assets/') : 'assets/img/default-product.jpg';
-
-      tbody.insertAdjacentHTML('beforeend', `
-        <tr data-idx="${idx}">
-          <td><img src="${img}" alt="" class="rounded" style="width:56px;height:56px;object-fit:cover"></td>
-          <td>
-            <div class="fw-semibold">${(it.name||'Sản phẩm')}</div>
-            ${it.variantId ? `<div class="small text-muted">#${it.variantId}</div>` : ''}
-          </td>
-          <td class="text-end">${new Intl.NumberFormat('vi-VN').format(it.price||0)}₫</td>
-          <td>
-            <div class="input-group input-group-sm" style="max-width:140px">
-              <button class="btn btn-outline-secondary btn-sm btn-dec" type="button">-</button>
-              <input type="number" class="form-control text-center qty-input" min="1" value="${it.qty||1}">
-              <button class="btn btn-outline-secondary btn-sm btn-inc" type="button">+</button>
-            </div>
-          </td>
-          <td class="text-end line-total">${new Intl.NumberFormat('vi-VN').format(line)}₫</td>
-          <td class="text-end">
-            <button class="btn btn-sm btn-outline-danger btn-remove"><i class="bi bi-trash"></i></button>
-          </td>
-        </tr>
-      `);
-    });
-
-    subtotalEl.textContent = new Intl.NumberFormat('vi-VN').format(subtotal) + '₫';
+/* Animation for remove */
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
   }
-
-  function saveCart(items) {
-    localStorage.setItem('SHOP_CART', JSON.stringify(items));
-    window.dispatchEvent(new CustomEvent('cart:updated', { detail: { items } }));
+  to {
+    opacity: 0;
+    transform: translateX(100px);
   }
+}
 
-  // Fallback events
-  document.getElementById('cart-table-body').addEventListener('click', (e) => {
-    const row = e.target.closest('tr[data-idx]');
-    if (!row) return;
-    const idx = Number(row.dataset.idx);
-    const cart = loadCart().items;
+.removing {
+  animation: fadeOut 0.3s ease forwards;
+}
+</style>
 
-    if (e.target.closest('.btn-inc')) {
-      cart[idx].qty = Number(cart[idx].qty||1) + 1;
-      saveCart(cart);
-      renderFallback();
-      return;
-    }
-    if (e.target.closest('.btn-dec')) {
-      cart[idx].qty = Math.max(1, Number(cart[idx].qty||1) - 1);
-      saveCart(cart);
-      renderFallback();
-      return;
-    }
-    if (e.target.closest('.btn-remove')) {
-      cart.splice(idx,1);
-      saveCart(cart);
-      renderFallback();
-      return;
-    }
-  });
-
-  document.getElementById('cart-table-body').addEventListener('change', (e) => {
-    if (!e.target.classList.contains('qty-input')) return;
-    const row = e.target.closest('tr[data-idx]');
-    const idx = Number(row.dataset.idx);
-    const cart = loadCart().items;
-    cart[idx].qty = Math.max(1, Number(e.target.value||1));
-    saveCart(cart);
-    renderFallback();
-  });
-
-  // Render
-  if (hasShopCart) {
-    ShopCart.renderTable();   // nếu bạn có sẵn module này
-    ShopCart.renderCount();   // badge
-  } else {
-    renderFallback();
-    updateBadge();
-  }
-
-  // Đồng bộ đa tab
-  window.addEventListener('storage', (e) => {
-    if (['SHOP_CART','cart'].includes(e.key)) {
-      if (hasShopCart) { ShopCart.renderTable(); ShopCart.renderCount(); }
-      else { renderFallback(); }
-    }
-  });
-});
-</script>
+<script src="assets/js/cart.js"></script>

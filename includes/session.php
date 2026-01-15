@@ -1,5 +1,7 @@
 <?php
 // includes/session.php
+$isLoggedIn = is_logged_in();
+$loginUrl   = 'index.php?page=login';
 
 // ---- Cookie & Session hardening ----
 if (session_status() === PHP_SESSION_NONE) {
@@ -15,8 +17,8 @@ if (session_status() === PHP_SESSION_NONE) {
         'samesite' => $sameSite,
     ]);
 
-    ini_set('session.use_strict_mode', '1'); // ngăn session fixation/hijacking
-    ini_set('session.gc_maxlifetime', '3600'); // 1h, khớp hành vi cookie
+    ini_set('session.use_strict_mode', '1');      // ngăn session fixation/hijacking
+    ini_set('session.gc_maxlifetime', '3600');    // 1h
 
     session_name('SHOP_SESSION');
     session_start();
@@ -36,6 +38,18 @@ function current_user_id(): ?int {
     return isset($_SESSION['user_id']) ? (int)$_SESSION['user_id'] : null;
 }
 
+function current_user_role(): ?int {
+    return isset($_SESSION['user_role']) ? (int)$_SESSION['user_role'] : null; // 1 = admin, 2 = customer
+}
+
+function is_admin(): bool {
+    return current_user_role() === 1;
+}
+
+function is_customer(): bool {
+    return current_user_role() === 2;
+}
+
 /**
  * Ép đăng nhập (dùng ở trang cần login như checkout).
  * Gọi sớm trước khi render HTML.
@@ -43,8 +57,9 @@ function current_user_id(): ?int {
 function require_login(): void {
     if (!is_logged_in()) {
         // Lưu URL hiện tại để redirect lại sau đăng nhập
-        $_SESSION['post_login_redirect'] = $_SERVER['REQUEST_URI'] ?? '/';
-        header('Location: /pages/login.php');
+        $_SESSION['redirect_after_login'] = $_SERVER['REQUEST_URI'] ?? '/';
+        // Dùng router index.php?page=login cho đồng bộ
+        header('Location: /index.php?page=login');
         exit;
     }
 }
@@ -54,7 +69,7 @@ function csrf_token(): string {
     return $_SESSION['csrf_token'] ?? '';
 }
 
-/** Trả về true nếu hợp lệ, false nếu sai; có thể tự die/throw tuỳ trang */
+/** Trả về true nếu hợp lệ, false nếu sai */
 function verify_csrf(?string $token): bool {
     return is_string($token) && hash_equals($_SESSION['csrf_token'] ?? '', $token);
 }
@@ -68,7 +83,6 @@ function verify_csrf(?string $token): bool {
  */
 function cart_id(): int {
     if (!isset($_SESSION['cart_id']) || !$_SESSION['cart_id']) {
-        // Tạo mới hoặc hợp nhất với giỏ theo user
         global $conn; // từ db_connect.php
         if (!$conn instanceof mysqli) {
             throw new RuntimeException('DB connection is not available.');

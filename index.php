@@ -16,6 +16,8 @@ $ROUTES = [
   'login'          => __DIR__ . '/pages/login.php',
   'register'       => __DIR__ . '/pages/register.php',
   'search'         => __DIR__ . '/pages/search.php',
+  'my-orders'     => __DIR__ . '/pages/my-orders.php',
+  'profile'        => __DIR__ . '/pages/profile.php',
 ];
 
 // -------- Lấy & chuẩn hoá tham số "page" --------
@@ -36,6 +38,8 @@ $pageTitleMap = [
   'login'          => 'OCEAN | Đăng nhập',
   'register'       => 'OCEAN | Đăng ký',
   'search'         => 'OCEAN | Tìm kiếm',
+  'my-orders'     => 'OCEAN | Đơn hàng của tôi',
+  'profile'        => 'OCEAN | Hồ sơ của tôi',
 ];
 $pageTitle = $pageTitleMap[$page] ?? 'OCEAN Store';
 

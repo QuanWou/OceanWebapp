@@ -223,8 +223,9 @@ $pRes->close();
 
 <!-- JS cuối trang (giữ như products) -->
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script defer src="assets/js/app.js"></script>
-<script defer src="assets/js/cart-actions.js"></script>
+<script defer src="/OCEANWEBAPP/assets/js/app.js"></script>
+<script defer src="/OCEANWEBAPP/assets/js/cart-actions.js"></script>
+
 
 <?php
 if (!empty($extraScripts) && is_array($extraScripts)) {

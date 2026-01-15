@@ -1,51 +1,81 @@
 <?php
 // auth/register.php
 
-// Session & DB
 require_once __DIR__ . '/../includes/session.php';
 require_once __DIR__ . '/../includes/db_connect.php';
 
 // Chỉ cho phép POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: ../pages/register.php');
+    header('Location: ../index.php?page=register');
     exit;
 }
 
-// Lấy dữ liệu
-$name      = trim($_POST['name'] ?? '');
-$email     = trim($_POST['email'] ?? '');
-$password  = $_POST['password'] ?? '';
-$confirm   = $_POST['confirm_password'] ?? '';
+/* ===== 1. Kiểm tra CSRF ===== */
+if (!verify_csrf($_POST['csrf_token'] ?? '')) {
+    header('Location: ../index.php?page=register&error=' . urlencode('Phiên làm việc không hợp lệ, vui lòng thử lại.'));
+    exit;
+}
 
-// Validate
+/* ===== 2. Lấy & làm sạch dữ liệu từ form ===== */
+$name     = trim($_POST['name'] ?? '');
+$emailRaw = trim($_POST['email'] ?? '');
+$email    = mb_strtolower($emailRaw, 'UTF-8'); // chuẩn hóa email về lowercase
+$password = $_POST['password'] ?? '';
+$confirm  = $_POST['confirm_password'] ?? '';
+
+/**
+ * Hàm tiện ích để chuyển hướng khi có lỗi
+ */
+function redirectError(string $msg): void {
+    header('Location: ../index.php?page=register&error=' . urlencode($msg));
+    exit;
+}
+
+/* ===== 3. Kiểm tra hợp lệ cơ bản ===== */
 if ($name === '' || $email === '' || $password === '' || $confirm === '') {
-    die("<script>alert('Vui lòng nhập đủ thông tin.'); history.back();</script>");
-}
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    die("<script>alert('Email không hợp lệ.'); history.back();</script>");
-}
-if ($password !== $confirm) {
-    die("<script>alert('Mật khẩu nhập lại không khớp.'); history.back();</script>");
-}
-if (mb_strlen($password) < 6) {
-    die("<script>alert('Mật khẩu tối thiểu 6 ký tự.'); history.back();</script>");
+    redirectError('Vui lòng nhập đủ thông tin.');
 }
 
-// Kiểm tra trùng email (bảng nguoi_dung có UNIQUE(email))
-$sql = "SELECT id FROM nguoi_dung WHERE email = ? LIMIT 1";
-$stmt = $conn->prepare($sql);
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    redirectError('Email không hợp lệ.');
+}
+
+// Giới hạn độ dài để tránh phá DB
+if (mb_strlen($name) > 100) {
+    redirectError('Họ tên quá dài (tối đa 100 ký tự).');
+}
+
+if (mb_strlen($email) > 191) { // an toàn với index VARCHAR(191)
+    redirectError('Email quá dài, vui lòng dùng email ngắn hơn.');
+}
+
+if ($password !== $confirm) {
+    redirectError('Mật khẩu nhập lại không khớp.');
+}
+
+if (mb_strlen($password) < 6) {
+    redirectError('Mật khẩu phải có ít nhất 6 ký tự.');
+}
+
+// (Tùy chọn) Thêm rule phức tạp hơn cho mật khẩu:
+// - Ít nhất 1 chữ cái và 1 chữ số
+if (!preg_match('/[A-Za-z]/', $password) || !preg_match('/\d/', $password)) {
+    redirectError('Mật khẩu phải chứa ít nhất 1 chữ cái và 1 chữ số.');
+}
+
+/* ===== 4. Kiểm tra trùng email ===== */
+$stmt = $conn->prepare("SELECT id FROM nguoi_dung WHERE email = ? LIMIT 1");
 $stmt->bind_param('s', $email);
 $stmt->execute();
 $exists = $stmt->get_result()->num_rows > 0;
 $stmt->close();
 
 if ($exists) {
-    $conn->close();
-    die("<script>alert('Email đã tồn tại, vui lòng dùng email khác.'); history.back();</script>");
+    redirectError('Email đã tồn tại, vui lòng dùng email khác.');
 }
 
-// Lấy vai trò customer (nếu có), mặc định 2
-$roleId = 2;
+/* ===== 5. Xác định vai trò (mặc định customer) ===== */
+$roleId   = 2; // fallback nếu không tìm được
 $roleStmt = $conn->prepare("SELECT id FROM vai_tro WHERE ten_vai_tro = 'customer' LIMIT 1");
 $roleStmt->execute();
 $roleRes = $roleStmt->get_result();
@@ -54,38 +84,44 @@ if ($row = $roleRes->fetch_assoc()) {
 }
 $roleStmt->close();
 
-// Hash mật khẩu
+/* ===== 6. Hash mật khẩu ===== */
 $hash = password_hash($password, PASSWORD_DEFAULT);
 
-// Chèn người dùng mới vào bảng nguoi_dung
-// Các cột phù hợp schema: vai_tro_id, email, mat_khau, ho_ten, so_dien_thoai (NULL), dia_chi_mac_dinh (NULL), trang_thai (1), ngay_tao (CURRENT_TIMESTAMP)
+/* ===== 7. Thêm người dùng mới ===== */
 $insert = $conn->prepare("
-    INSERT INTO nguoi_dung (vai_tro_id, email, mat_khau, ho_ten, so_dien_thoai, dia_chi_mac_dinh, trang_thai, ngay_tao)
+    INSERT INTO nguoi_dung (
+        vai_tro_id, email, mat_khau, ho_ten,
+        so_dien_thoai, dia_chi_mac_dinh, trang_thai, ngay_tao
+    )
     VALUES (?, ?, ?, ?, NULL, NULL, 1, NOW())
 ");
 $insert->bind_param('isss', $roleId, $email, $hash, $name);
 
-if ($insert->execute()) {
-    $newUserId = $insert->insert_id;
-    $insert->close();
-    $conn->close();
+try {
+    if ($insert->execute()) {
+        $insert->close();
 
-    // Auto login
-    session_regenerate_id(true);
-    $_SESSION['user_id']    = (int)$newUserId;
-    $_SESSION['user_name']  = $name;
-    $_SESSION['user_email'] = $email;
+        // (Tùy chọn) Auto-login sau khi đăng ký:
+        // $_SESSION['user_id'] = $conn->insert_id;
+        // $_SESSION['email']   = $email;
+        // $_SESSION['hoten']   = $name;
+        // $_SESSION['role']    = 'customer';
+        // header('Location: ../index.php?page=home');
+        // exit;
 
-    header("Location: ../index.php?page=home");
-
-    exit;
-} else {
-    // Trường hợp lỗi khóa trùng (phòng khi chạy song song)
-    $err = $conn->error;
-    $insert->close();
-    $conn->close();
-    if (stripos($err, 'Duplicate') !== false) {
-        die("<script>alert('Email đã tồn tại, vui lòng dùng email khác.'); history.back();</script>");
+        header('Location: ../index.php?page=login&success=' . urlencode('Đăng ký thành công! Vui lòng đăng nhập.'));
+        exit;
+    } else {
+        $insert->close();
+        redirectError('Đăng ký thất bại, vui lòng thử lại.');
     }
-    die("<script>alert('Đăng ký thất bại, vui lòng thử lại.'); history.back();</script>");
+} catch (mysqli_sql_exception $e) {
+    $insert->close();
+
+    // Nếu DB có unique index trên email, bắt lỗi duplicate luôn
+    if ($e->getCode() === 1062) {
+        redirectError('Email đã tồn tại, vui lòng dùng email khác.');
+    }
+
+    redirectError('Có lỗi hệ thống, vui lòng thử lại sau.');
 }

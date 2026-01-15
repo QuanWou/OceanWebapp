@@ -1,188 +1,344 @@
-// ===== Utilities =====
-function parsePriceToNumber(raw) {
-  // nhận "299.000₫" hoặc "299000" -> 299000 (number)
-  if (typeof raw === "number") return raw;
-  if (!raw) return 0;
-  return Number(String(raw).replace(/[^\d]/g, "")) || 0;
-}
+// assets/js/cart.js
 
-function getCart() {
-  return JSON.parse(localStorage.getItem("cart") || "[]");
-}
+(function () {
+  // Chặn load 2 lần
+  if (window.__OCEAN_CART_CORE__) return;
+  window.__OCEAN_CART_CORE__ = true;
 
-function setCart(c) {
-  localStorage.setItem("cart", JSON.stringify(c));
-  updateNavBadge();
-}
+  // Dùng 2 key để tương thích dữ liệu cũ
+  const CART_KEYS = ["SHOP_CART", "cart"];
 
-// badge ở header (ưu tiên id, fallback class cũ)
-function updateNavBadge() {
-  const cart = getCart();
-  const count = cart.reduce((s, i) => s + Number(i.quantity || i.qty || 1), 0);
-  const badge =
-    document.getElementById("nav-cart-count") ||
-    document.querySelector(".cart-counter");
-  if (badge) badge.textContent = String(count || 0);
-}
+  // ====== CORE STORAGE ======
 
-// ===== Add to cart (gọi từ button) =====
-window.addToCart = function (id, name, price, image, qty = 1) {
-  const cart = getCart();
-  const priceNum = parsePriceToNumber(price);
-  const quantity = Math.max(1, parseInt(qty, 10) || 1);
-
-  const idx = cart.findIndex((p) => p.id === id);
-  if (idx >= 0) {
-    cart[idx].quantity += quantity;
-  } else {
-    cart.push({ id, name, price: priceNum, image, quantity });
-  }
-  setCart(cart);
-  alert("Đã thêm vào giỏ hàng!");
-};
-
-// ===== Cart page render =====
-function renderCart() {
-  const tbody = document.getElementById("cart-items-body");
-  const totalDisplay = document.getElementById("cart-total-display");
-
-  if (!tbody || !totalDisplay) return; // không phải trang cart
-
-  let cart = getCart();
-  tbody.innerHTML = "";
-  let total = 0;
-
-  if (cart.length === 0) {
-    tbody.innerHTML = `
-      <tr>
-        <td colspan="5" class="text-center py-5 text-muted">
-          <i class="bi bi-bag-x fs-1 d-block mb-3"></i>
-          Giỏ hàng của bạn đang trống 😢
-        </td>
-      </tr>`;
-    totalDisplay.textContent = "0₫";
-    updateNavBadge();
-    return;
-  }
-
-  cart.forEach((item, index) => {
-    const price = parsePriceToNumber(item.price);
-    const qty = Number(item.quantity || 1);
-    const line = price * qty;
-    total += line;
-
-    const tr = document.createElement("tr");
-    tr.innerHTML = `
-      <td>
-        <div class="d-flex align-items-center">
-          <img src="${
-            item.image
-          }" width="60" height="60" class="rounded me-3" alt="${item.name}">
-          <span>${item.name}</span>
-        </div>
-      </td>
-      <td class="text-center">${price.toLocaleString("vi-VN")}₫</td>
-      <td class="text-center">
-        <div class="d-inline-flex align-items-center">
-          <button class="btn btn-sm btn-outline-secondary me-1" data-action="minus" data-index="${index}">
-            <i class="bi bi-dash"></i>
-          </button>
-          <span class="px-2">${qty}</span>
-          <button class="btn btn-sm btn-outline-secondary ms-1" data-action="plus" data-index="${index}">
-            <i class="bi bi-plus"></i>
-          </button>
-        </div>
-      </td>
-      <td class="text-end">${line.toLocaleString("vi-VN")}₫</td>
-      <td class="text-end">
-        <button class="btn btn-sm btn-outline-danger" data-action="remove" data-index="${index}">
-          <i class="bi bi-trash"></i>
-        </button>
-      </td>
-    `;
-    tbody.appendChild(tr);
-  });
-
-  totalDisplay.textContent = total.toLocaleString("vi-VN") + "₫";
-  updateNavBadge();
-
-  // Uỷ quyền sự kiện (ít listener hơn)
-  tbody.onclick = (e) => {
-    const btn = e.target.closest("button[data-action]");
-    if (!btn) return;
-    const action = btn.getAttribute("data-action");
-    const i = Number(btn.getAttribute("data-index"));
-    cart = getCart();
-
-    if (action === "minus") {
-      cart[i].quantity -= 1;
-      if (cart[i].quantity <= 0) cart.splice(i, 1);
-    } else if (action === "plus") {
-      cart[i].quantity += 1;
-    } else if (action === "remove") {
-      if (confirm("Bạn có chắc muốn xóa sản phẩm này không?"))
-        cart.splice(i, 1);
+  //ĐỌC GIỎ HÀNG TỪ localStorage
+  function loadCart() {
+    // Trả về { items: [...] }
+    for (const k of CART_KEYS) {
+      try {
+        const raw = localStorage.getItem(k);
+        if (!raw) continue;
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) return { key: k, items: arr };
+      } catch (e) {}
     }
-    setCart(cart);
-    renderCart(); // re-render
-  };
-}
+    return { key: "SHOP_CART", items: [] };
+  }
 
-// ===== Checkout summary render =====
-function renderCheckoutSummary() {
-  const container = document.getElementById("order-summary-container");
-  const subEl = document.getElementById("checkout-subtotal");
-  const shipEl = document.getElementById("checkout-shipping");
-  const totalEl = document.getElementById("checkout-total");
-  if (!container || !subEl || !shipEl || !totalEl) return; // không phải trang checkout
+  //Chuẩn hóa số lượng sản phẩm, đảm bảo luôn ≥ 1.
+  function normalizeQty(item) {
+    return Math.max(
+      1,
+      Number(item.qty ?? item.quantity ?? item.so_luong ?? 1) || 1
+    );
+  }
 
-  const cart = getCart();
-  let subtotal = 0;
+  //Tính tổng số lượng tất cả sản phẩm trong giỏ.
+  function totalQty() {
+    const { items } = loadCart();
+    return items.reduce((sum, it) => sum + normalizeQty(it), 0);
+  }
 
-  container.innerHTML = cart
-    .map((item) => {
-      const price = parsePriceToNumber(item.price);
-      const qty = Number(item.quantity || 1);
+  //Định dạng số tiền theo tiền Việt Nam.
+  function fmtVND(n) {
+    return new Intl.NumberFormat("vi-VN").format(Number(n || 0)) + "₫";
+  }
+
+  //Chuyển giá từ chuỗi sang số để phục vụ tính toán.
+  function parsePrice(val) {
+    if (typeof val === "number") return val;
+    if (!val) return 0;
+    return Number(String(val).replace(/[^\d]/g, "")) || 0;
+  }
+
+  // Cập nhật số lượng sản phẩm trên icon giỏ hàng ở navbar.
+  function renderNavCount() {
+    const el = document.getElementById("nav-cart-count");
+    if (!el) return;
+    el.textContent = String(totalQty());
+  }
+
+  // ====== THAO TÁC GIỎ HÀNG ======
+
+  //Thêm sản phẩm vào giỏ hoặc tăng số lượng nếu sản phẩm đã tồn tại.
+  function addToCart(item) {
+    const data = loadCart();
+    const items = data.items;
+
+    const id = Number(item.id);
+    const variantId = Number(item.variantId || 0);
+    const key = `${id}-${variantId}`;
+
+    //KIỂM TRA SẢN PHẨM ĐÃ TỒN TẠI CHƯA
+    const idx = items.findIndex((x) => `${x.id}-${x.variantId || 0}` === key);
+
+    const addQty = normalizeQty(item);
+
+    //CẬP NHẬT SỐ LƯỢNG HOẶC THÊM MỚI Nếu đã có → tăng số lượng .Nếu chưa có → thêm mới
+    if (idx >= 0) {
+      const old = normalizeQty(items[idx]);
+      items[idx].qty = old + addQty;
+    } else {
+      items.push({
+        id,
+        variantId,
+        name: String(item.name || "Sản phẩm"),
+        price: Number(item.price || 0),
+        image: String(item.image || ""),
+        qty: addQty,
+      });
+    }
+    //LƯU LẠI localStorage
+    saveCart(items);
+    renderNavCount();
+  }
+
+  //Lưu giỏ hàng vào localStorage và phát sự kiện để các trang khác cập nhật.
+  function saveCart(items) {
+    const json = JSON.stringify(items); //JSON.stringify → chuyển mảng thành chuỗi
+    localStorage.setItem("SHOP_CART", json);
+    localStorage.setItem("cart", json); // ghi cả 2 key vào localStorage
+    window.dispatchEvent(new Event("cart:changed")); //Phát sự kiện để các trang khác tự cập nhật
+  }
+
+  //Cập nhật số lượng của một sản phẩm trong giỏ.
+  function updateQty(index, qty) {
+    const data = loadCart();
+    const items = data.items;
+    if (!items[index]) return;
+    items[index].qty = Math.max(1, Number(qty || 1));
+    saveCart(items);
+    renderNavCount();
+  }
+
+  //Xóa sản phẩm khỏi giỏ hàng theo vị trí.
+  function removeItem(index) {
+    const data = loadCart();
+    const items = data.items;
+    items.splice(index, 1);
+    saveCart(items);
+    renderNavCount();
+  }
+
+  // Render toàn bộ giao diện trang giỏ hàng (desktop + mobile), tính tạm tính và tổng tiền.
+  function renderCartPage() {
+    const tbody = document.getElementById("cart-table-body");
+    const mobileBody = document.getElementById("cart-mobile-body");
+    const subtotalEl = document.getElementById("cart-subtotal-preview");
+    const totalEl = document.getElementById("cart-total");
+    const checkoutBtn = document.getElementById("checkout-btn");
+    const emptyCart = document.getElementById("empty-cart");
+    const cartSection = document.querySelector(".row.g-4");
+
+    // Không phải trang giỏ thì bỏ qua
+    if (!tbody || !mobileBody || !subtotalEl || !totalEl) return;
+
+    const { items } = loadCart();
+    let subtotal = 0;
+
+    // Giỏ rỗng
+    if (!items.length) {
+      if (cartSection) cartSection.style.display = "none";
+      if (emptyCart) emptyCart.style.display = "block";
+
+      subtotalEl.textContent = "0₫";
+      totalEl.textContent = "0₫";
+      if (checkoutBtn) {
+        checkoutBtn.classList.add("disabled");
+        checkoutBtn.setAttribute("aria-disabled", "true");
+      }
+      renderNavCount();
+      return;
+    }
+
+    // Có hàng
+    if (cartSection) cartSection.style.display = "flex";
+    if (emptyCart) emptyCart.style.display = "none";
+
+    tbody.innerHTML = "";
+    mobileBody.innerHTML = "";
+
+    //Cộng dồn từng sản phẩm
+    items.forEach((it, idx) => {
+      const price = parsePrice(it.price ?? it.unit_price);
+      const qty = normalizeQty(it);
       const line = price * qty;
       subtotal += line;
-      return `
-      <div class="d-flex justify-content-between mb-2 small">
-        <span>${item.name} × ${qty}</span>
-        <span>${line.toLocaleString("vi-VN")}₫</span>
-      </div>`;
-    })
-    .join("");
 
-  const ship = subtotal > 0 ? 30000 : 0;
-  subEl.textContent = subtotal.toLocaleString("vi-VN") + "₫";
-  shipEl.textContent = ship.toLocaleString("vi-VN") + "₫";
-  totalEl.textContent = (subtotal + ship).toLocaleString("vi-VN") + "₫";
-}
+      const img = it.image
+        ? String(it.image).replace(/^\/?assets\//, "assets/")
+        : "assets/img/default-product.jpg";
+      const name = it.name || "Sản phẩm";
 
-// ===== Init =====
-document.addEventListener("DOMContentLoaded", () => {
-  updateNavBadge();
-  renderCart();
-  renderCheckoutSummary();
-});
+      // --- Desktop row ---
+      tbody.insertAdjacentHTML(
+        "beforeend",
+        `
+        <tr data-idx="${idx}" class="cart-item-row">
+          <td class="ps-4 py-3" style="width:100px;">
+            <img src="${img}" alt="${name}" class="cart-product-image">
+          </td>
+          <td class="py-3">
+            <div class="fw-semibold mb-1">${name}</div>
+            ${
+              it.variantId
+                ? `<div class="small text-muted">Mã: ${it.variantId}</div>`
+                : ""
+            }
+          </td>
+          <td class="text-center py-3">
+            <span class="fw-semibold">${fmtVND(price)}</span>
+          </td>
+          <td class="text-center py-3">
+            <div class="qty-control">
+              <button class="btn-dec" type="button" aria-label="Giảm">−</button>
+              <input type="number" class="qty-input" min="1" value="${qty}" aria-label="Số lượng">
+              <button class="btn-inc" type="button" aria-label="Tăng">+</button>
+            </div>
+          </td>
+          <td class="text-center py-3">
+            <span class="fw-bold line-total">${fmtVND(line)}</span>
+          </td>
+          <td class="text-center pe-4 py-3">
+            <button class="btn-remove-item btn-remove" type="button" title="Xóa">
+              <i class="bi bi-trash"></i>
+            </button>
+          </td>
+        </tr>
+      `
+      );
 
-// Đồng bộ nhiều tab
-window.addEventListener("storage", (e) => {
-  if (e.key === "cart") {
-    updateNavBadge();
-    renderCart();
-    renderCheckoutSummary();
+      // --- Mobile card ---
+      mobileBody.insertAdjacentHTML(
+        "beforeend",
+        `
+        <div class="cart-item-card p-3" data-idx="${idx}">
+          <div class="d-flex gap-3 mb-3">
+            <img src="${img}" alt="${name}" class="cart-product-image flex-shrink-0">
+            <div class="flex-grow-1">
+              <h6 class="mb-1">${name}</h6>
+              ${
+                it.variantId
+                  ? `<div class="small text-muted mb-2">Mã: ${it.variantId}</div>`
+                  : ""
+              }
+              <div class="fw-bold text-primary">${fmtVND(price)}</div>
+            </div>
+            <button class="btn-remove-item btn-remove align-self-start" type="button" title="Xóa">
+              <i class="bi bi-trash"></i>
+            </button>
+          </div>
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="qty-control">
+              <button class="btn-dec" type="button" aria-label="Giảm">−</button>
+              <input type="number" class="qty-input" min="1" value="${qty}" aria-label="Số lượng">
+              <button class="btn-inc" type="button" aria-label="Tăng">+</button>
+            </div>
+            <div class="text-end">
+              <div class="small text-muted">Thành tiền</div>
+              <div class="fw-bold line-total">${fmtVND(line)}</div>
+            </div>
+          </div>
+        </div>
+      `
+      );
+    });
+
+    // Tổng tiền
+    subtotalEl.textContent = fmtVND(subtotal);
+    totalEl.textContent = fmtVND(subtotal);
+
+    if (checkoutBtn) {
+      checkoutBtn.classList.remove("disabled");
+      checkoutBtn.removeAttribute("aria-disabled");
+    }
+
+    renderNavCount();
   }
-});
-// Lấy giỏ hàng từ localStorage
-const cart = JSON.parse(localStorage.getItem("cart") || "[]");
 
-// Tính tổng số lượng sản phẩm
-const tongSoLuong = cart.reduce(
-  (tong, item) => tong + Number(item.quantity || 1),
-  0
-);
+  document.addEventListener("click", (e) => {
+    const itemEl = e.target.closest("[data-idx]");
+    if (!itemEl) return;
 
-// Gán vào badge trong navbar
-const navCountEl = document.getElementById("nav-cart-count");
-if (navCountEl) navCountEl.textContent = String(tongSoLuong);
+    const idx = Number(itemEl.dataset.idx);
+    const data = loadCart();
+    const items = data.items;
+    if (!items[idx]) return;
+
+    // Tăng
+    if (e.target.closest(".btn-inc")) {
+      const old = normalizeQty(items[idx]);
+      items[idx].qty = old + 1;
+      saveCart(items);
+      renderCartPage();
+      return;
+    }
+
+    // Giảm
+    if (e.target.closest(".btn-dec")) {
+      const old = normalizeQty(items[idx]);
+      items[idx].qty = Math.max(1, old - 1);
+      saveCart(items);
+      renderCartPage();
+      return;
+    }
+
+    // Xóa
+    if (e.target.closest(".btn-remove")) {
+      itemEl.classList.add("removing");
+      setTimeout(() => {
+        items.splice(idx, 1);
+        saveCart(items);
+        renderCartPage();
+      }, 250);
+    }
+  });
+
+  //TRƯỜNG HỢP NHẬP SỐ TRỰC TIẾP
+  document.addEventListener("change", (e) => {
+    if (!e.target.classList.contains("qty-input")) return;
+    const itemEl = e.target.closest("[data-idx]");
+    if (!itemEl) return;
+
+    const idx = Number(itemEl.dataset.idx);
+    const data = loadCart();
+    const items = data.items;
+    if (!items[idx]) return;
+
+    const val = Math.max(1, parseInt(e.target.value, 10) || 1);
+    items[idx].qty = val;
+    saveCart(items);
+    renderCartPage();
+  });
+
+  // ====== SYNC GIỮA CÁC TAB ======
+  window.addEventListener("storage", (e) => {
+    if (CART_KEYS.includes(e.key)) {
+      renderCartPage();
+      renderNavCount();
+    }
+  });
+
+  window.addEventListener("cart:changed", () => {
+    renderCartPage();
+    renderNavCount();
+  });
+
+  // ====== INIT ======
+  // Khi MỞ TRANG GIỎ HÀNG → JS TỰ ĐỌC LẠI localStorage
+  document.addEventListener("DOMContentLoaded", () => {
+    renderNavCount();
+    renderCartPage(); //ĐỌC DỮ LIỆU GIỎ
+  });
+
+  // ====== PUBLIC API ======
+  window.OceanCart = {
+    loadCart,
+    saveCart,
+    addToCart,
+    updateQty,
+    removeItem,
+    totalQty,
+    renderNavCount,
+    renderCartPage,
+  };
+})();
